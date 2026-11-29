@@ -8,37 +8,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: صفحة عرض فخمة لبيت، هادئة وسينمائية.
-   IDEA: جولة كاميرا: تختار الطابق من الواجهة، والكاميرا تدخل للبيت، والسكرول يمشيك بين الغرف.
-   PICTURE: الصورة تملي الشاشة دائماً؛ لوحة زجاجية بيها مخطط الطابق بخطوط بيض ثلاثي الأبعاد.
-   COLOUR and TYPE: كحلي فابروم، رملي، فيروزي خفيف للتأشير؛ Cairo.
-   LAYOUT: مسرح ثابت بملء الشاشة، والسكرول يحرّك الكاميرا. */
-:root{--navy:#0F1B2D;--sand:#E9DCC3;--turq:#2FB5AC;--glass:#0F1B2Db8;color-scheme:dark}
+/* VOICE: صفحة عرض سينمائية لبيت، هادئة وفخمة.
+   IDEA: تختار الطابق من الواجهة، الكاميرا تدخل، والفيديو يمشي بيك بين الغرف ويا السكرول.
+   PICTURE: فيديو الجولة يملي الشاشة؛ لوحة زجاجية بيها مخطط الطابق بخطوط بيض ثلاثي الأبعاد.
+   COLOUR and TYPE: كحلي فابروم، رملي، فيروزي للتأشير؛ Cairo.
+   LAYOUT: مسرح ثابت، والسكرول يحرّك الفيديو. بالتلفون: شريط فيديو فوك واللوحة جوة. */
+:root{--navy:#0F1B2D;--sand:#E9DCC3;--turq:#2FB5AC;--glass:#0F1B2Dc4;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#05090f;color:#fff;font:16px/1.6 "Cairo",system-ui,sans-serif}
 body{overflow-x:clip}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--turq);outline-offset:3px}
 #stage{position:fixed;inset:0;overflow:hidden;background:#05090f}
-.shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity,filter}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#facade{opacity:1}
-#facade .pic{position:absolute;left:50%;top:50%;aspect-ratio:3/2;transform-origin:50% 50%}
-#facade .pic img{object-fit:cover;transition:opacity .9s}
-#facade .pic .night{opacity:0}
-.is-night #facade .pic .night{opacity:1}
+#bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(26px) brightness(.45);opacity:0;transition:opacity .5s}
+#cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#facade{position:absolute;inset:0;will-change:opacity,filter}
+#pic{position:absolute;left:50%;top:50%;aspect-ratio:3/2;transform-origin:50% 50%;will-change:transform}
+#pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
+#pic .night{opacity:0}
+.is-night #pic .night{opacity:1}
 .fl{position:absolute;left:27.8%;width:44%;border:0;background:transparent;padding:0;transition:background .25s,box-shadow .25s;border-radius:3px}
 .fl:hover,.fl:focus-visible,.fl.hot{background:#E9DCC326;box-shadow:inset 0 0 0 1.5px #E9DCC3cc}
 .vign{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#05090fcc 0,#05090f00 22%,#05090f00 70%,#05090fb0 100%)}
 .top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(3vw,14px)}
 .top img{height:36px;width:auto}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff40;background:#0F1B2D99;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:600;text-decoration:none}
-.pill.solid{background:var(--sand);color:var(--navy);border-color:var(--sand)}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sand);color:var(--navy);font-weight:700;text-decoration:none}
 .choose{position:fixed;top:72px;inset-inline-start:max(3vw,14px);z-index:15;transition:opacity .4s}
 .choose b{display:block;font-size:clamp(26px,3.4vw,40px);line-height:1.1;font-weight:800}
 .choose span{color:#d8d2c6}
 .floorlist{display:flex;flex-direction:column;gap:6px;margin-top:14px}
-.floorlist button{min-height:44px;text-align:start;padding:0 16px;border-radius:12px;border:1px solid #ffffff30;background:#0F1B2D80;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-weight:600;display:flex;justify-content:space-between;gap:16px;width:min(280px,70vw)}
+.floorlist button{min-height:44px;text-align:start;padding:0 16px;border-radius:12px;border:1px solid #ffffff30;background:#0F1B2D80;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(280px,70vw)}
 .floorlist button small{color:var(--sand);font-weight:400}
 .floorlist button:hover,.floorlist button.hot{border-color:var(--sand);background:#E9DCC31f}
 .card{position:fixed;z-index:16;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;padding:12px 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff2a;min-width:200px}
@@ -47,8 +46,7 @@ button{font:inherit;cursor:pointer}
 .dn{position:fixed;bottom:22px;inset-inline-start:max(3vw,14px);z-index:15;display:flex;gap:4px;padding:4px;border-radius:999px;background:#0F1B2Dcc;transition:opacity .4s}
 .dn button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--sand);font-weight:600}
 .dn button[aria-pressed=true]{background:var(--sand);color:var(--navy)}
-/* tour */
-.panel{position:fixed;z-index:15;top:76px;inset-inline-end:max(3vw,14px);width:min(330px,36vw);padding:16px 18px 14px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff26;opacity:0;transform:translateX(-16px);pointer-events:none;transition:opacity .5s,transform .5s}
+.panel{position:fixed;z-index:15;top:76px;inset-inline-end:max(3vw,14px);width:min(340px,36vw);padding:16px 18px 14px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff26;opacity:0;transform:translateX(-16px);pointer-events:none;transition:opacity .5s,transform .5s}
 .touring .panel{opacity:1;transform:none;pointer-events:auto}
 .panel h2{margin:0;font-size:24px;line-height:1.2;font-weight:800}
 .panel .room{color:var(--sand);font-weight:600;margin:2px 0 6px;min-height:26px}
@@ -56,24 +54,23 @@ button{font:inherit;cursor:pointer}
 .iso .w{fill:none;stroke:#ffffffd0;stroke-width:.035;stroke-linejoin:round}
 .iso .wf{fill:#ffffff12;stroke:none}
 .iso .f{fill:#ffffff08;stroke:#ffffff40;stroke-width:.02}
-.iso .r{fill:var(--turq);fill-opacity:.0;transition:fill-opacity .35s}
-.iso .r.on{fill-opacity:.55}
+.iso .r{fill:var(--turq);fill-opacity:0;transition:fill-opacity .35s}
+.iso .r.on{fill-opacity:.6}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid #ffffff22;padding-top:10px}
 .stats b{display:block;font-size:20px;line-height:1.2}
 .stats span{font-size:12px;color:#cfc8bb}
 .btns{display:flex;gap:8px;margin-top:12px}
-.btns button{flex:1;min-height:44px;border-radius:12px;border:1px solid #ffffff40;background:transparent;color:#fff;font-weight:600}
+.btns button{flex:1;min-height:44px;border-radius:12px;border:1px solid #ffffff40;background:transparent;color:#fff;font-weight:600;padding:0 8px;white-space:nowrap}
 .btns button.solid{background:var(--sand);border-color:var(--sand);color:var(--navy)}
 .dots{position:fixed;z-index:15;inset-inline-start:max(3vw,14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .4s}
 .touring .dots{opacity:1}
 .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff55;transition:all .3s}
 .dots i.on{background:var(--sand);height:22px;border-radius:5px}
-.hint{position:fixed;z-index:15;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#f3ede2;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px #000;white-space:nowrap}
-.hint i{width:20px;height:30px;border:2px solid var(--sand);border-radius:11px;position:relative}
-.hint i::after{content:"";position:absolute;left:50%;top:5px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--sand);animation:wh 1.6s infinite}
-@keyframes wh{0%{transform:translateY(0);opacity:1}80%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.hint{position:fixed;z-index:15;bottom:22px;left:50%;transform:translateX(-50%);color:#f3ede2;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px #000;white-space:nowrap;pointer-events:none}
 .show-hint .hint{opacity:1}
-.end{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#16263dee,#05090ff5);opacity:0;pointer-events:none;transition:opacity .6s}
+.bar{position:fixed;z-index:15;left:0;bottom:0;height:3px;background:var(--sand);width:0;opacity:0}
+.touring .bar{opacity:.9}
+.end{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#16263df2,#05090ff7);opacity:0;pointer-events:none;transition:opacity .6s}
 .end.on{opacity:1;pointer-events:auto}
 .end img{width:min(320px,64vw);height:auto;margin-bottom:6px}
 .end .sub{color:var(--sand);font-size:18px;margin:0 0 20px}
@@ -83,39 +80,41 @@ button{font:inherit;cursor:pointer}
 .end a.ig{color:var(--sand)}
 .end .btns{width:min(360px,90vw)}
 .end .note{font-size:12px;color:#8d98a8;margin-top:18px}
-#spacer{height:100vh}
 .touring .choose,.touring .dn{opacity:0;pointer-events:none}
-@media(max-width:700px){
+@media(max-aspect-ratio:1/1){
  .top img{height:28px}
  .choose{top:64px}
- .panel{top:auto;bottom:12px;inset-inline:12px;width:auto;padding:12px 14px;display:grid;grid-template-columns:1fr 120px;grid-template-areas:"h iso" "rm iso" "st st" "bt bt";column-gap:10px;transform:translateY(16px)}
+ #cv{inset:64px 0 auto 0;height:46vh}
+ .touring #bg{opacity:1}
+ .panel{top:auto;bottom:10px;inset-inline:10px;width:auto;padding:12px 14px;display:grid;grid-template-columns:1fr 124px;grid-template-areas:"h iso" "rm iso" "st st" "bt bt";column-gap:10px;transform:translateY(16px)}
  .panel h2{grid-area:h;font-size:20px}.panel .room{grid-area:rm}.iso{grid-area:iso;margin:0}.stats{grid-area:st}.btns{grid-area:bt;margin-top:10px}
- .dots{top:76px;transform:none;flex-direction:row}
+ .dots{top:calc(64px + 46vh + 12px);left:50%;inset-inline-start:auto;transform:translateX(-50%);flex-direction:row}
  .dots i.on{height:8px;width:22px}
- .hint{bottom:auto;top:110px}
+ .hint{bottom:auto;top:calc(64px + 46vh + 34px);font-size:14px}
  .dn{bottom:16px;left:50%;inset-inline-start:auto;transform:translateX(-50%)}
+ .bar{bottom:auto;top:calc(64px + 46vh)}
 }
-@media(prefers-reduced-motion:reduce){.hint i::after{animation:none}}
 </style>
 </head>
 <body>
-<div id="stage" aria-live="polite">
-  <div class="shot" id="facade">
-    <div class="pic" id="pic">
-      <img class="day" src="house-10x20/img/ext_day_01_front.jpg" alt="واجهة البيت بالنهار">
-      <img class="night" src="house-10x20/img/ext_night_01_front.jpg" alt="واجهة البيت بالليل">
+<div id="stage">
+  <canvas id="bg" width="48" height="80"></canvas>
+  <div id="facade">
+    <div id="pic">
+      <img class="day" src="img/ext_day_01_front.jpg" alt="واجهة البيت بالنهار">
+      <img class="night" src="img/ext_night_01_front.jpg" alt="واجهة البيت بالليل">
       <button class="fl" style="top:26.4%;height:17.6%" data-f="RF" aria-label="السطح"></button>
       <button class="fl" style="top:44%;height:30%" data-f="FF" aria-label="الطابق الأول"></button>
       <button class="fl" style="top:74%;height:23.5%" data-f="GF" aria-label="الطابق الأرضي"></button>
     </div>
     <div class="vign"></div>
   </div>
-  <div id="shots"></div>
+  <canvas id="cv"></canvas>
 </div>
 
 <header class="top">
-  <img src="house-10x20/img/logo.png" alt="FABRUM للمقاولات العامة">
-  <a class="pill solid" href="tel:07822021814">اتصل بينا</a>
+  <img src="img/logo.png" alt="FABRUM للمقاولات العامة">
+  <a class="pill" href="tel:07822021814">اتصل بينا</a>
 </header>
 
 <section class="choose" id="choose">
@@ -131,130 +130,151 @@ button{font:inherit;cursor:pointer}
   <div class="room" id="pRoom"></div>
   <svg class="iso" id="iso" role="img" aria-label="مخطط الطابق"></svg>
   <div class="stats" id="pStats"></div>
-  <div class="btns"><button type="button" id="back">رجوع للطوابق</button><button type="button" class="solid" id="skip">تخطي</button></div>
+  <div class="btns"><button type="button" id="back">رجوع</button><button type="button" id="play">توقف</button><button type="button" class="solid" id="skip">تخطي</button></div>
 </aside>
 <div class="dots" id="dots"></div>
-<div class="hint" id="hint"><i></i><span>انزل وامشي بالبيت</span></div>
+<div class="hint" id="hint">انزل حتى تمشي بالبيت</div>
+<div class="bar" id="bar"></div>
 
 <section class="end" id="end">
-  <img src="house-10x20/img/logo.png" alt="FABRUM">
+  <img src="img/logo.png" alt="FABRUM">
   <p class="sub">للمقاولات العامة</p>
   <a class="ph" href="tel:07822021814">0782 202 1814</a>
   <div class="line"></div>
   <p>بغداد، المنصور، بناية بلازا، الطابق الثاني، مقابل مول المنصور</p>
   <p>إنستغرام: <a class="ig" href="https://www.instagram.com/fabrum1/">@fabrum1</a></p>
   <div class="btns"><button type="button" class="solid" id="again">شوف طابق ثاني</button></div>
-  <p class="note">الصور تصوّر للتصميم، والتنفيذ حسب المخططات المعتمدة.</p>
+  <p class="note">الصور والفيديو تصوّر للتصميم، والتنفيذ حسب المخططات المعتمدة.</p>
 </section>
-<div id="spacer"></div>
+<div id="spacer" style="height:100vh"></div>
 
 <script>
 {
-const IMG={"ext_day_01_front": "house-10x20/img/ext_day_01_front.jpg", "ext_day_02_left_34": "house-10x20/img/ext_day_02_left_34.jpg", "ext_day_03_right_34": "house-10x20/img/ext_day_03_right_34.jpg", "ext_day_04_entrance": "house-10x20/img/ext_day_04_entrance.jpg", "ext_day_05_brick_tower": "house-10x20/img/ext_day_05_brick_tower.jpg", "ext_day_06_paisley_jaali": "house-10x20/img/ext_day_06_paisley_jaali.jpg", "ext_day_07_roof_terrace": "house-10x20/img/ext_day_07_roof_terrace.jpg", "ext_night_01_front": "house-10x20/img/ext_night_01_front.jpg", "ext_night_02_left_34": "house-10x20/img/ext_night_02_left_34.jpg", "ext_night_03_right_34": "house-10x20/img/ext_night_03_right_34.jpg", "ext_night_04_entrance": "house-10x20/img/ext_night_04_entrance.jpg", "ext_night_05_brick_tower": "house-10x20/img/ext_night_05_brick_tower.jpg", "ext_night_06_paisley_jaali": "house-10x20/img/ext_night_06_paisley_jaali.jpg", "ext_night_07_roof_terrace": "house-10x20/img/ext_night_07_roof_terrace.jpg", "int_day_11_reception_to_garden": "house-10x20/img/int_day_11_reception_to_garden.jpg", "int_day_12_reception_jaali_wall": "house-10x20/img/int_day_12_reception_jaali_wall.jpg", "int_day_13_guest_basins": "house-10x20/img/int_day_13_guest_basins.jpg", "int_day_14_family_hall": "house-10x20/img/int_day_14_family_hall.jpg", "int_day_15_stair_courtyard": "house-10x20/img/int_day_15_stair_courtyard.jpg", "int_day_16_kitchen": "house-10x20/img/int_day_16_kitchen.jpg", "int_day_17_dining": "house-10x20/img/int_day_17_dining.jpg", "int_day_18_master_bed": "house-10x20/img/int_day_18_master_bed.jpg", "int_day_19_master_window": "house-10x20/img/int_day_19_master_window.jpg", "int_day_20_entrance": "house-10x20/img/int_day_20_entrance.jpg", "int_day_21_bedroom1": "house-10x20/img/int_day_21_bedroom1.jpg", "int_day_23_bedroom2": "house-10x20/img/int_day_23_bedroom2.jpg", "int_day_25_dress_lobby": "house-10x20/img/int_day_25_dress_lobby.jpg", "int_day_26_master_bath": "house-10x20/img/int_day_26_master_bath.jpg", "int_day_27_family_lounge_ff": "house-10x20/img/int_day_27_family_lounge_ff.jpg", "int_day_28_bedroom3": "house-10x20/img/int_day_28_bedroom3.jpg", "int_day_30_bedroom4": "house-10x20/img/int_day_30_bedroom4.jpg", "int_day_31_roof_majlis": "house-10x20/img/int_day_31_roof_majlis.jpg", "logo": "house-10x20/img/logo.png"};
 const D={"walls":{"GF":[[0.0,2.5,0.24,18.2],[9.76,2.5,10.0,18.2],[8.87,17.96,10.0,18.2],[6.01,17.96,7.37,18.2],[4.52,17.96,5.21,18.2],[2.84,17.96,3.62,18.2],[0.0,17.96,0.84,18.2],[9.3,2.5,10.0,2.74],[5.58,2.5,6.6,2.74],[5.38,3.7,5.58,3.94],[3.49,3.7,4.18,3.94],[0.24,3.7,0.49,3.94],[3.74,3.7,3.98,7.9],[3.74,8.8,3.98,9.02],[0.24,9.02,3.98,9.26],[5.58,2.5,5.82,4.3],[5.58,5.7,5.82,7.4],[5.58,8.3,5.82,9.44],[5.82,7.12,9.76,7.24],[7.3,7.24,7.42,8.39],[7.3,9.14,7.42,9.44],[8.9,9.44,9.76,9.56],[5.58,9.44,8.3,9.56],[3.98,9.32,4.28,9.44],[5.28,9.32,5.58,9.44],[9.3,2.38,10.0,2.5],[5.7,2.38,6.6,2.5],[7.58,14.18,9.76,14.3],[5.81,14.18,6.68,14.3],[4.54,14.18,5.06,14.3],[0.24,14.18,2.96,14.3],[4.74,14.3,4.86,17.96],[6.36,14.3,6.48,17.96],[5.38,0.0,10.0,0.2],[3.74,0.0,4.18,0.2],[0.0,0.0,0.24,0.2]],"FF":[[0.0,2.5,0.24,18.2],[9.76,2.5,10.0,18.2],[8.87,17.96,10.0,18.2],[6.01,17.96,7.37,18.2],[3.24,17.96,5.21,18.2],[0.0,17.96,1.24,18.2],[9.45,2.5,10.0,2.74],[8.0,2.5,8.35,2.74],[4.02,2.5,6.7,2.74],[0.0,2.5,1.42,2.74],[6.26,6.74,9.76,6.86],[4.5,6.74,5.36,6.86],[0.24,6.74,3.6,6.86],[4.7,2.74,4.82,6.74],[5.04,6.86,5.16,9.44],[2.74,6.86,2.86,7.6],[2.74,8.35,2.86,9.26],[0.24,9.02,2.86,9.26],[7.3,6.86,7.42,7.8],[7.3,8.55,7.42,9.44],[9.2,9.44,9.76,9.56],[6.2,9.44,8.0,9.56],[5.04,9.44,5.3,9.56],[0.0,1.9,0.3,2.5],[5.4,1.9,5.7,2.5],[9.45,2.38,10.0,2.5],[8.0,2.38,8.35,2.5],[5.7,2.38,6.7,2.5],[7.58,14.18,9.76,14.3],[5.81,14.18,6.68,14.3],[4.15,14.18,5.06,14.3],[0.24,14.18,3.25,14.3],[4.74,14.3,4.86,17.96],[6.36,14.3,6.48,17.96]]},"wins":{"GF":[[8.3,9.44,8.9,9.56],[6.6,2.38,9.3,2.74],[5.21,17.96,6.01,18.2],[7.37,17.96,8.87,18.2],[0.84,17.96,2.84,18.2]],"FF":[[1.42,2.5,4.02,2.74],[8.35,2.38,9.45,2.74],[6.7,2.38,8.0,2.74],[8.0,9.44,9.2,9.56],[5.21,17.96,6.01,18.2],[7.37,17.96,8.87,18.2],[1.24,17.96,3.24,18.2]]},"floors":[{"k":"GF","n":"الطابق الأرضي","rooms":[{"n":"الكراج","r":[0.24,3.94,3.74,9.02],"img":[],"a":true,"note":"يكفي سيارة وحدة","w":3.5,"d":5.08,"m2":17.8},{"n":"المدخل","r":[3.98,3.94,5.58,9.32],"img":["int_day_20_entrance"],"a":true,"note":"","w":1.6,"d":5.38,"m2":8.6},{"n":"الاستقبال","r":[5.82,2.74,9.76,7.12],"img":["int_day_11_reception_to_garden","int_day_12_reception_jaali_wall"],"a":true,"note":"","w":3.94,"d":4.38,"m2":17.3},{"n":"مغاسل الضيوف","r":[5.82,7.24,7.3,9.44],"img":["int_day_13_guest_basins"],"a":true,"note":"","w":1.48,"d":2.2,"m2":3.3},{"n":"حمام الضيوف","r":[7.42,7.24,9.76,9.44],"img":[],"a":true,"note":"","w":2.34,"d":2.2,"m2":5.1},{"n":"الصالة","r":[2.74,9.44,6.26,14.18],"img":["int_day_14_family_hall"],"a":true,"note":"","w":3.52,"d":4.74,"m2":16.7},{"n":"الفناء الداخلي","r":[6.26,9.56,9.76,13.06],"img":["int_day_15_stair_courtyard"],"a":true,"note":"مضوّي من فوك بسكاي لايت ينفتح","w":3.5,"d":3.5,"m2":12.2},{"n":"الممر","r":[6.26,13.06,9.76,14.18],"img":[],"a":false,"note":"","w":3.5,"d":1.12,"m2":3.9},{"n":"الدرج","r":[0.24,9.26,2.74,14.18],"img":[],"a":false,"note":"","w":2.5,"d":4.92,"m2":12.3},{"n":"المطبخ والطعام","r":[0.24,14.3,4.74,17.96],"img":["int_day_16_kitchen","int_day_17_dining"],"a":true,"note":"","w":4.5,"d":3.66,"m2":16.5},{"n":"حمام","r":[4.86,14.3,6.36,17.96],"img":[],"a":true,"note":"","w":1.5,"d":3.66,"m2":5.5},{"n":"غرفة نوم 1","r":[6.48,14.3,9.76,17.96],"img":["int_day_21_bedroom1"],"a":true,"note":"","w":3.28,"d":3.66,"m2":12.0}]},{"k":"FF","n":"الطابق الأول","rooms":[{"n":"غرفة نوم 2","r":[0.24,2.74,4.7,6.74],"img":["int_day_23_bedroom2"],"a":true,"note":"","w":4.46,"d":4.0,"m2":17.8},{"n":"غرفة الماستر","r":[4.82,2.74,9.76,6.74],"img":["int_day_18_master_bed","int_day_19_master_window"],"a":true,"note":"","w":4.94,"d":4.0,"m2":19.8},{"n":"حمام 2","r":[0.24,6.86,2.74,9.02],"img":[],"a":true,"note":"","w":2.5,"d":2.16,"m2":5.4},{"n":"الموزع","r":[2.86,6.86,5.04,9.44],"img":[],"a":false,"note":"","w":2.18,"d":2.58,"m2":5.6},{"n":"غرفة الملابس","r":[5.16,6.86,7.3,9.44],"img":["int_day_25_dress_lobby"],"a":true,"note":"","w":2.14,"d":2.58,"m2":5.5},{"n":"حمام الماستر","r":[7.42,6.86,9.76,9.44],"img":["int_day_26_master_bath"],"a":true,"note":"","w":2.34,"d":2.58,"m2":6.0},{"n":"صالة العائلة","r":[2.74,9.56,6.26,14.18],"img":["int_day_27_family_lounge_ff"],"a":true,"note":"","w":3.52,"d":4.62,"m2":16.3},{"n":"فوك الفناء","r":[6.26,9.56,9.76,13.06],"img":[],"a":false,"note":"فراغ مفتوح على الفناء ويا درابزين زجاج","w":3.5,"d":3.5,"m2":12.2},{"n":"الممر","r":[6.26,13.06,9.76,14.18],"img":[],"a":false,"note":"","w":3.5,"d":1.12,"m2":3.9},{"n":"الدرج","r":[0.24,9.26,2.74,14.18],"img":[],"a":false,"note":"","w":2.5,"d":4.92,"m2":12.3},{"n":"غرفة نوم 3","r":[0.24,14.3,4.74,17.96],"img":["int_day_28_bedroom3"],"a":true,"note":"","w":4.5,"d":3.66,"m2":16.5},{"n":"حمام 3","r":[4.86,14.3,6.36,17.96],"img":[],"a":true,"note":"","w":1.5,"d":3.66,"m2":5.5},{"n":"غرفة نوم 4","r":[6.48,14.3,9.76,17.96],"img":["int_day_30_bedroom4"],"a":true,"note":"","w":3.28,"d":3.66,"m2":12.0}]},{"k":"RF","n":"السطح","rooms":[{"n":"السطح المكشوف","r":[0.24,2.74,9.76,9.02],"img":["ext_day_07_roof_terrace","ext_night_07_roof_terrace"],"a":false,"note":"مبلّط، ويا برگولة ودرابزين زجاج","w":9.52,"d":2.06,"m2":19.6},{"n":"غرفة السطح","r":[3.22,5.04,8.02,7.86],"img":["int_day_31_roof_majlis"],"a":true,"note":"مجلس بجلسة عربية على شكل L","w":4.8,"d":2.82,"m2":13.5},{"n":"غرفة الدرج","r":[0.24,9.26,2.74,14.18],"img":[],"a":false,"note":"","w":2.5,"d":4.92,"m2":12.3},{"n":"سكاي لايت","r":[6.26,9.56,9.76,13.06],"img":[],"a":false,"note":"ينفتح، فوك الفناء","w":3.5,"d":3.5,"m2":12.2},{"n":"سطح الخدمة","r":[0.24,14.3,9.76,17.96],"img":[],"a":false,"note":"الخزانات ووحدات التبريد","w":9.52,"d":3.66,"m2":34.8}]}]};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const RATE=0.25; /* screens of scroll per second of video */
 
-/* camera targets on the facade (fraction of the photo) and the walk inside each floor */
+/* v = walkthrough video frames (folder, count, seconds); s = still with a slow push-in */
 const TOUR={
- GF:{name:'الطابق الأرضي',tx:.475,ty:.86,shots:[['int_day_20_entrance','المدخل'],['int_day_11_reception_to_garden','الاستقبال'],['int_day_14_family_hall','الصالة'],['int_day_15_stair_courtyard','الفناء الداخلي'],['int_day_16_kitchen','المطبخ والطعام'],['int_day_21_bedroom1','غرفة نوم 1']]},
- FF:{name:'الطابق الأول',tx:.40,ty:.58,shots:[['int_day_27_family_lounge_ff','صالة العائلة'],['int_day_18_master_bed','غرفة الماستر'],['int_day_26_master_bath','حمام الماستر'],['int_day_23_bedroom2','غرفة نوم 2'],['int_day_28_bedroom3','غرفة نوم 3']]},
- RF:{name:'السطح',tx:.50,ty:.33,shots:[['ext_day_07_roof_terrace','السطح المكشوف'],['ext_night_07_roof_terrace','السطح بالليل'],['int_day_31_roof_majlis','غرفة السطح']]}
+ GF:{name:'الطابق الأرضي',tx:.475,ty:.86,shots:[
+   {v:'B',n:108,d:9,rooms:[[0,'المدخل'],[.5,'الصالة']]},
+   {v:'C',n:54,d:4.5,room:'الاستقبال'},
+   {s:'int_day_15_stair_courtyard',d:3,room:'الفناء الداخلي'},
+   {v:'D',n:54,d:4.5,room:'المطبخ والطعام'},
+   {s:'int_day_21_bedroom1',d:3,room:'غرفة نوم 1'}]},
+ FF:{name:'الطابق الأول',tx:.40,ty:.58,shots:[
+   {s:'int_day_27_family_lounge_ff',d:3,room:'صالة العائلة'},
+   {v:'E',n:54,d:4.5,room:'غرفة الماستر'},
+   {s:'int_day_26_master_bath',d:3,room:'حمام الماستر'},
+   {s:'int_day_23_bedroom2',d:3,room:'غرفة نوم 2'},
+   {s:'int_day_28_bedroom3',d:3,room:'غرفة نوم 3'},
+   {s:'int_day_30_bedroom4',d:3,room:'غرفة نوم 4'}]},
+ RF:{name:'السطح',tx:.50,ty:.33,shots:[
+   {s:'ext_day_07_roof_terrace',d:3,room:'السطح المكشوف'},
+   {v:'F',n:42,d:3.5,room:'غرفة السطح'},
+   {s:'ext_night_07_roof_terrace',d:3,room:'السطح المكشوف'}]}
 };
 const floorOf=k=>D.floors.find(f=>f.k===k);
 const area=k=>floorOf(k).rooms.filter(r=>r.a).reduce((s,r)=>s+r.m2,0);
 const beds=k=>floorOf(k).rooms.filter(r=>r.n.startsWith('غرفة نوم')||r.n==='غرفة الماستر').length;
 
-/* ---------- facade framing ---------- */
-const stage=$('#stage'),pic=$('#pic'),facade=$('#facade');
+/* ---------- images ---------- */
+const cache={};
+const load=src=>cache[src]||(cache[src]=Object.assign(new Image(),{decoding:'async',src}));
+const ok=im=>im&&im.complete&&im.naturalWidth>0;
+const pad=i=>String(i).padStart(3,'0');
+function prep(k,few){TOUR[k].shots.forEach((sh,j)=>{if(sh.v){sh.fr=sh.fr||[];const n=few?(j?0:8):sh.n;for(let i=sh.fr.length;i<n;i++)sh.fr.push(load(`f/${sh.v}/${pad(i)}.webp`))}else if(!few||!j)sh.im=load(`img/${sh.s}.jpg`)})}
+function pick(sh,t){if(sh.s)return ok(sh.im)?sh.im:null;const i=Math.round(t*(sh.n-1)),fr=sh.fr||[];
+  for(let d=0;d<sh.n;d++){if(i-d>=0&&ok(fr[i-d]))return fr[i-d];if(i+d<sh.n&&ok(fr[i+d]))return fr[i+d]}return null}
+
+/* ---------- stage ---------- */
+const pic=$('#pic'),facade=$('#facade'),cv=$('#cv'),ctx=cv.getContext('2d'),bg=$('#bg'),bgx=bg.getContext('2d');
 let W=0,H=0,pw=0,ph=0,port=false;
-function frame(){W=innerWidth;H=innerHeight;port=W/H<1.05;
+function frame(){W=innerWidth;H=innerHeight;port=W/H<1;
   if(port){pw=W*1.95;ph=pw/1.5;if(ph>H*0.8){ph=H*0.8;pw=ph*1.5}}else{pw=W;ph=W/1.5;if(ph<H){ph=H;pw=H*1.5}}
-  pic.style.width=pw+'px';pic.style.height=ph+'px';render()}
-addEventListener('resize',frame);
+  pic.style.width=pw+'px';pic.style.height=ph+'px';
+  const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*dpr);cv.height=Math.round(cv.clientHeight*dpr);
+  if(state!=='pick')layout();render()}
+function cover(c,x,im,z,a){const cw=c.width,ch=c.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight)*z,w=im.naturalWidth*s,h=im.naturalHeight*s;x.globalAlpha=a;x.drawImage(im,(cw-w)/2,(ch-h)/2,w,h);x.globalAlpha=1}
 
 /* ---------- floor chooser ---------- */
 $('#flist').innerHTML=['RF','FF','GF'].map(k=>`<button type="button" data-f="${k}"><span>${esc(TOUR[k].name)}</span><small>${k==='RF'?'سطح وغرفة':area(k).toFixed(0)+' م²'}</small></button>`).join('');
 const card=$('#card');
-function hot(k,on,ev){$$(`[data-f]`).forEach(b=>b.classList.toggle('hot',on&&b.dataset.f===k));
+function hot(k,on,ev){$$('[data-f]').forEach(b=>b.classList.toggle('hot',on&&b.dataset.f===k));
   if(!on||!ev||state!=='pick'){card.classList.remove('on');return}
-  const f=floorOf(k),n=f.rooms.filter(r=>r.a).length;
   card.innerHTML=`<b>${esc(TOUR[k].name)}</b><span>${k==='RF'?'سطح مكشوف وغرفة مجلس':`${area(k).toFixed(0)} م² صافي · ${beds(k)} غرف نوم`}</span><br><span>اكبس حتى تدخل</span>`;
   const r=ev.currentTarget.getBoundingClientRect();card.style.left=Math.min(W-240,Math.max(12,r.left+r.width/2-110))+'px';card.style.top=Math.max(70,r.top+8)+'px';card.classList.add('on')}
 $$('[data-f]').forEach(b=>{b.addEventListener('mouseenter',e=>hot(b.dataset.f,true,e));b.addEventListener('mouseleave',()=>hot(b.dataset.f,false));b.addEventListener('click',()=>enter(b.dataset.f))});
-
-/* ---------- day / night ---------- */
 $$('[data-dn]').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('is-night',b.dataset.dn==='night');$$('[data-dn]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 
 /* ---------- iso plan ---------- */
 const iso=$('#iso');
-function P(x,y,z){const u=x,v=20.6-y;return[(u-v)*0.866,(u+v)*0.5-z]}
+const P=(x,y,z)=>{const u=x,v=20.6-y;return[(u-v)*0.866,(u+v)*0.5-z]};
 const pts=a=>a.map(p=>p.map(n=>n.toFixed(3)).join(',')).join(' ');
-function box(x0,y0,x1,y1,z){return [P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)]}
-function drawIso(k,room){
-  const f=floorOf(k),h=0.85;let walls=D.walls[k];
-  if(!walls)walls=[[0,2.5,10,2.74],[0,17.96,10,18.2],[0,2.5,.24,18.2],[9.76,2.5,10,18.2],[2.98,4.8,8.26,5.04],[2.98,7.86,8.26,8.1],[2.98,4.8,3.22,8.1],[8.02,4.8,8.26,8.1],[.24,9.02,2.98,9.26],[.24,14.18,9.76,14.3],[2.74,9.26,2.98,14.18]];
+const box=(x0,y0,x1,y1,z)=>[P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)];
+function drawIso(k,room){const f=floorOf(k),h=0.85;
+  const walls=D.walls[k]||[[0,2.5,10,2.74],[0,17.96,10,18.2],[0,2.5,.24,18.2],[9.76,2.5,10,18.2],[2.98,4.8,8.26,5.04],[2.98,7.86,8.26,8.1],[2.98,4.8,3.22,8.1],[8.02,4.8,8.26,8.1],[.24,9.02,2.98,9.26],[.24,14.18,9.76,14.3],[2.74,9.26,2.98,14.18]];
   let s=`<polygon class="f" points="${pts(box(0,2.5,10,18.2,0))}"/>`;
   f.rooms.forEach(r=>{const[x0,y0,x1,y1]=r.r;s+=`<polygon class="r${r.n===room?' on':''}" points="${pts(box(x0,y0,x1,y1,0))}"/>`});
-  walls.forEach(([x0,y0,x1,y1])=>{const t=box(x0,y0,x1,y1,h);s+=`<polygon class="wf" points="${pts(t)}"/>`});
+  walls.forEach(([x0,y0,x1,y1])=>s+=`<polygon class="wf" points="${pts(box(x0,y0,x1,y1,h))}"/>`);
   walls.forEach(([x0,y0,x1,y1])=>{const b=box(x0,y0,x1,y1,0),t=box(x0,y0,x1,y1,h);
     s+=`<polygon class="w" points="${pts(t)}"/><polyline class="w" points="${pts([b[0],b[3],b[2]])}"/><line class="w" x1="${b[3][0]}" y1="${b[3][1]}" x2="${t[3][0]}" y2="${t[3][1]}"/>`});
-  const all=[P(0,2.5,0),P(10,2.5,0),P(10,18.2,0),P(0,18.2,0),P(0,18.2,h),P(10,2.5,h)];
-  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),m=.3;
-  iso.setAttribute('viewBox',`${Math.min(...xs)-m} ${Math.min(...ys)-m} ${Math.max(...xs)-Math.min(...xs)+2*m} ${Math.max(...ys)-Math.min(...ys)+2*m}`);
-  iso.innerHTML=s}
+  const all=[P(0,2.5,0),P(10,2.5,0),P(10,18.2,0),P(0,18.2,0),P(0,18.2,h),P(10,2.5,h)],xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),m=.3;
+  iso.setAttribute('viewBox',`${Math.min(...xs)-m} ${Math.min(...ys)-m} ${Math.max(...xs)-Math.min(...xs)+2*m} ${Math.max(...ys)-Math.min(...ys)+2*m}`);iso.innerHTML=s}
 
 /* ---------- tour ---------- */
-const shotsEl=$('#shots'),spacer=$('#spacer'),panel=$('#panel'),dots=$('#dots'),endEl=$('#end');
-let state='pick',cur=null,dive=0,diveAnim=null,lastRoom='';
-const SEG=1.0; // viewport heights of scroll per room
-function enter(k){if(state!=='pick')return;cur=k;state='dive';card.classList.remove('on');hot(k,false);
-  const T=TOUR[k];
-  shotsEl.innerHTML=T.shots.map(([src,n],i)=>`<div class="shot" data-i="${i}"><img src="${IMG[src]}" alt="${esc(n)}"></div>`).join('');
-  dots.innerHTML=T.shots.map(()=>'<i></i>').join('');
-  $('#pTitle').textContent=T.name;
-  const f=floorOf(k);
-  $('#pStats').innerHTML=(k==='RF'?[['سطح','مكشوف'],[floorOf('RF').rooms.find(r=>r.n==='غرفة السطح').m2,'م² غرفة السطح'],['+10.20','منسوب السقف']]:[[area(k).toFixed(0),'م² صافي'],[beds(k),'غرف نوم'],[k==='GF'?'±0.00':'+3.60','المنسوب']]).map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-  spacer.style.height=(100+T.shots.length*SEG*100+60)+'vh';scrollTo(0,0);
-  document.body.classList.add('touring');lastRoom='';
-  const t0=performance.now(),dur=RM?10:2300;
-  cancelAnimationFrame(diveAnim);
-  const step=now=>{dive=clamp((now-t0)/dur);render();if(dive<1)diveAnim=requestAnimationFrame(step);else{state='tour';document.body.classList.add('show-hint');render()}};
+const spacer=$('#spacer'),dots=$('#dots'),endEl=$('#end'),bar=$('#bar'),playBtn=$('#play');
+let state='pick',cur=null,dive=0,diveAnim=0,lastRoom='',tl=[],T=0,VH=0,auto=false,ay=0,lastNow=0,queued=false;
+function layout(){VH=innerHeight;spacer.style.height=Math.round((T+0.45)*VH+innerHeight)+'px'}
+function setAuto(v){auto=v;ay=scrollY;playBtn.textContent=v?'توقف':'شغّل'}
+function enter(k){if(state!=='pick')return;cur=k;state='dive';card.classList.remove('on');hot(k,false);prep(k);
+  const F=TOUR[k];let a=0;tl=F.shots.map(sh=>{const o={sh,a,w:sh.d*RATE};a+=o.w;return o});T=a;
+  dots.innerHTML=tl.map(()=>'<i></i>').join('');$('#pTitle').textContent=F.name;
+  $('#pStats').innerHTML=(k==='RF'?[['مكشوف','السطح'],[floorOf('RF').rooms.find(r=>r.n==='غرفة السطح').m2,'م² غرفة السطح'],['+6.90','المنسوب']]:[[area(k).toFixed(0),'م² صافي'],[beds(k),beds(k)===1?'غرفة نوم':'غرف نوم'],[k==='GF'?'+0.30':'+3.60','المنسوب']]).map(([b,s])=>`<div><b dir="ltr">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  layout();scrollTo(0,0);document.body.classList.add('touring');lastRoom='';
+  const t0=performance.now(),dur=RM?10:2300;cancelAnimationFrame(diveAnim);
+  const step=now=>{dive=clamp((now-t0)/dur);render();if(dive<1)diveAnim=requestAnimationFrame(step);else{state='tour';setAuto(!RM);render()}};
   diveAnim=requestAnimationFrame(step)}
-function leave(){cancelAnimationFrame(diveAnim);state='pick';cur=null;dive=0;document.body.classList.remove('touring','show-hint');endEl.classList.remove('on');shotsEl.innerHTML='';spacer.style.height='100vh';scrollTo(0,0);render()}
+function leave(){cancelAnimationFrame(diveAnim);state='pick';cur=null;dive=0;auto=false;document.body.classList.remove('touring','show-hint');endEl.classList.remove('on');spacer.style.height='100vh';scrollTo(0,0);cv.style.opacity=0;render()}
 $('#back').onclick=leave;$('#again').onclick=leave;
-$('#skip').onclick=()=>{if(state==='dive'){dive=1;cancelAnimationFrame(diveAnim);state='tour';document.body.classList.add('show-hint');render();return}
-  const n=TOUR[cur].shots.length,seg=innerHeight*SEG,i=Math.floor(scrollY/seg);scrollTo({top:Math.min((i+1)*seg,(n)*seg+10),behavior:RM?'auto':'smooth'})};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='pick')leave()});
+playBtn.onclick=()=>{if(state!=='tour')return;if(!auto&&scrollY>=(T+0.1)*VH)scrollTo(0,0);setAuto(!auto)};
+$('#skip').onclick=()=>{if(state==='dive'){cancelAnimationFrame(diveAnim);dive=1;state='tour';setAuto(!RM);render();return}
+  const p=scrollY/VH,i=tl.findIndex(o=>p<o.a+o.w-1e-3),nx=i<0||i===tl.length-1?(T+0.3):tl[i+1].a+0.02;scrollTo(0,nx*VH);ay=nx*VH};
+const userTook=()=>{if(auto)setAuto(false)};
+addEventListener('wheel',userTook,{passive:true});addEventListener('touchstart',e=>{if(!e.target.closest('button,a'))userTook()},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='pick')leave();else if(e.key===' '&&state==='tour'){e.preventDefault();playBtn.click()}else if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key))userTook()});
 
-function render(){
-  /* facade */
-  const T=cur?TOUR[cur]:null;
-  let fs=1,fo=1,fb=0,ox=0,oy=0;
-  if(T){const d=ease(dive);fs=lerp(1,6.5,d*d);const cx=(T.tx-.5)*pw,cy=(T.ty-.5)*ph;ox=-cx*(fs-1)/fs*1;oy=-cy*(fs-1)/fs;fo=1-clamp((dive-.72)/.28);fb=clamp((dive-.55)/.45)*10}
-  const top=port?(H-ph/2):H/2;
-  pic.style.transform=`translate(-50%,-50%) scale(${fs}) translate(${ox}px,${oy}px)`;pic.style.top=top+'px';
-  facade.style.opacity=fo;facade.style.filter=fb?`blur(${fb}px)`:'';
-  if(!T)return;
-  /* rooms */
-  const n=T.shots.length,seg=innerHeight*SEG,p=state==='tour'?scrollY/seg:0;
-  const items=$$('#shots .shot');let active=0;
-  items.forEach((el,i)=>{let o=0,s=1,b=0;const local=p-i;
-    if(i===0&&state==='dive'){o=clamp((dive-.6)/.4);s=lerp(1.25,1.0,ease(clamp((dive-.6)/.4)));b=(1-o)*6}
-    else if(local>=-0.25&&local<1){const inn=clamp((local+0.25)/0.25);o=i===0?1:ease(inn);s=lerp(1.0,1.22,clamp(local));if(i>0&&local<0)s=lerp(1.0,1.0,0);b=(1-o)*6}
-    else if(local>=1&&local<1.25){o=1;s=1.22+0.2*(local-1)}
-    if(local>=0.75&&local<1.25&&i<n-1){}
-    el.style.opacity=o.toFixed(3);el.style.transform=`scale(${s.toFixed(4)})`;el.style.filter=b>0.2?`blur(${b.toFixed(1)}px)`:'';
-    el.style.zIndex=i;if(o>0.5)active=i});
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===active));
-  const room=T.shots[active][1];
-  if(room!==lastRoom){lastRoom=room;$('#pRoom').textContent=room;drawIso(cur,room.replace(' بالليل','').replace('السطح المكشوف','السطح المكشوف'))}
-  document.body.classList.toggle('show-hint',state==='tour'&&p<0.15);
-  endEl.classList.toggle('on',state==='tour'&&p>n-0.02)}
-addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
-frame();
+function render(){queued=false;
+  const F=cur?TOUR[cur]:null;let fs=1,fo=1,fb=0,ox=0,oy=0;
+  if(F){const d=ease(dive);fs=lerp(1,5.5,d*d);ox=-(F.tx-.5)*pw*(fs-1)/fs;oy=-(F.ty-.5)*ph*(fs-1)/fs;fo=1-clamp((dive-.6)/.4);fb=clamp((dive-.5)/.5)*8}
+  pic.style.top=(port?(H-ph/2):H/2)+'px';pic.style.transform=`translate(-50%,-50%) scale(${fs}) translate(${ox}px,${oy}px)`;
+  facade.style.opacity=fo;facade.style.filter=fb?`blur(${fb}px)`:'';facade.style.pointerEvents=F?'none':'auto';
+  if(!F)return;
+  const p=state==='tour'?scrollY/VH:0;let i=tl.findIndex(o=>p<o.a+o.w);if(i<0)i=tl.length-1;
+  const o=tl[i],t=clamp((p-o.a)/o.w),sh=o.sh;
+  const im=pick(sh,t),din=state==='dive'?ease(clamp((dive-.55)/.45)):1;
+  cv.style.opacity=din;
+  ctx.fillStyle='#05090f';ctx.fillRect(0,0,cv.width,cv.height);
+  let last=im;
+  if(im)cover(cv,ctx,im,(sh.s?1+0.16*t:1)*(state==='dive'?lerp(1.3,1,din):1),1);
+  const fd=Math.min(.14,o.w*.25),e=o.a+o.w;
+  if(i<tl.length-1&&p>e-fd){const im2=pick(tl[i+1].sh,0);if(im2){cover(cv,ctx,im2,1,clamp((p-(e-fd))/fd));if(p>e-fd/2)last=im2}}
+  if(port&&last){cover(bg,bgx,last,1,1)}
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));
+  const room=sh.rooms?sh.rooms.filter(r=>t>=r[0]).pop()[1]:sh.room;
+  if(room!==lastRoom){lastRoom=room;$('#pRoom').textContent=room;drawIso(cur,room)}
+  bar.style.width=(clamp(p/T)*100)+'%';
+  document.body.classList.toggle('show-hint',state==='tour'&&!auto&&p<T-0.05);
+  const done=state==='tour'&&p>=T+0.12;endEl.classList.toggle('on',done);if(done&&auto)setAuto(false)}
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(render)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',frame);
+function loop(now){if(state==='tour'&&auto){const dt=Math.min(.05,(now-lastNow)/1000);ay=Math.min(ay+dt*RATE*VH,(T+0.3)*VH);scrollTo(0,ay);ask()}else if(state==='tour'&&cur){/* keep painting while frames stream in */ask()}
+  lastNow=now;requestAnimationFrame(loop)}
+frame();requestAnimationFrame(loop);
+addEventListener('load',()=>setTimeout(()=>['GF','FF','RF'].forEach(k=>prep(k,true)),600));
 }
 </script>
 </body>
