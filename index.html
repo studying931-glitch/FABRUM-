@@ -27,6 +27,7 @@ button{font:inherit;cursor:pointer}
 #pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
 #pic .night{opacity:0}
 .is-night #pic .night{opacity:1}
+#clip{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .fl{position:absolute;left:27.8%;width:44%;border:0;background:transparent;padding:0;transition:background .25s,box-shadow .25s;border-radius:3px}
 .fl:hover,.fl:focus-visible,.fl.hot{background:#E9DCC326;box-shadow:inset 0 0 0 1.5px #E9DCC3cc}
 .vign{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#05090fcc 0,#05090f00 22%,#05090f00 70%,#05090fb0 100%)}
@@ -47,7 +48,7 @@ button{font:inherit;cursor:pointer}
 .dn button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--sand);font-weight:600}
 .dn button[aria-pressed=true]{background:var(--sand);color:var(--navy)}
 .panel{position:fixed;z-index:15;top:76px;inset-inline-end:max(3vw,14px);width:min(340px,36vw);padding:16px 18px 14px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff26;opacity:0;transform:translateX(-16px);pointer-events:none;transition:opacity .5s,transform .5s}
-.touring .panel{opacity:1;transform:none;pointer-events:auto}
+.walk .panel{opacity:1;transform:none;pointer-events:auto}
 .panel h2{margin:0;font-size:24px;line-height:1.2;font-weight:800}
 .panel .room{color:var(--sand);font-weight:600;margin:2px 0 6px;min-height:26px}
 .iso{width:100%;height:auto;display:block;margin:2px 0 8px}
@@ -63,13 +64,13 @@ button{font:inherit;cursor:pointer}
 .btns button{flex:1;min-height:44px;border-radius:12px;border:1px solid #ffffff40;background:transparent;color:#fff;font-weight:600;padding:0 8px;white-space:nowrap}
 .btns button.solid{background:var(--sand);border-color:var(--sand);color:var(--navy)}
 .dots{position:fixed;z-index:15;inset-inline-start:max(3vw,14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .4s}
-.touring .dots{opacity:1}
+.walk .dots{opacity:1}
 .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff55;transition:all .3s}
 .dots i.on{background:var(--sand);height:22px;border-radius:5px}
 .hint{position:fixed;z-index:15;bottom:22px;left:50%;transform:translateX(-50%);color:#f3ede2;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px #000;white-space:nowrap;pointer-events:none}
 .show-hint .hint{opacity:1}
 .bar{position:fixed;z-index:15;left:0;bottom:0;height:3px;background:var(--sand);width:0;opacity:0}
-.touring .bar{opacity:.9}
+.walk .bar{opacity:.9}
 .end{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#16263df2,#05090ff7);opacity:0;pointer-events:none;transition:opacity .6s}
 .end.on{opacity:1;pointer-events:auto}
 .end img{width:min(320px,64vw);height:auto;margin-bottom:6px}
@@ -85,7 +86,7 @@ button{font:inherit;cursor:pointer}
  .top img{height:28px}
  .choose{top:64px}
  #cv{inset:64px 0 auto 0;height:46vh}
- .touring #bg{opacity:1}
+ .walk #bg{opacity:1}
  .panel{top:auto;bottom:10px;inset-inline:10px;width:auto;padding:12px 14px;display:grid;grid-template-columns:1fr 124px;grid-template-areas:"h iso" "rm iso" "st st" "bt bt";column-gap:10px;transform:translateY(16px)}
  .panel h2{grid-area:h;font-size:20px}.panel .room{grid-area:rm}.iso{grid-area:iso;margin:0}.stats{grid-area:st}.btns{grid-area:bt;margin-top:10px}
  .dots{top:calc(64px + 46vh + 12px);left:50%;inset-inline-start:auto;transform:translateX(-50%);flex-direction:row}
@@ -103,6 +104,7 @@ button{font:inherit;cursor:pointer}
     <div id="pic">
       <img class="day" src="img/ext_day_01_front.jpg" alt="واجهة البيت بالنهار">
       <img class="night" src="img/ext_night_01_front.jpg" alt="واجهة البيت بالليل">
+      <canvas id="clip" width="1152" height="776"></canvas>
       <button class="fl" style="top:26.4%;height:17.6%" data-f="RF" aria-label="السطح"></button>
       <button class="fl" style="top:44%;height:30%" data-f="FF" aria-label="الطابق الأول"></button>
       <button class="fl" style="top:74%;height:23.5%" data-f="GF" aria-label="الطابق الأرضي"></button>
@@ -190,6 +192,12 @@ function prep(k,few){TOUR[k].shots.forEach((sh,j)=>{if(sh.v){sh.fr=sh.fr||[];con
 function pick(sh,t){if(sh.s)return ok(sh.im)?sh.im:null;const i=Math.round(t*(sh.n-1)),fr=sh.fr||[];
   for(let d=0;d<sh.n;d++){if(i-d>=0&&ok(fr[i-d]))return fr[i-d];if(i+d<sh.n&&ok(fr[i+d]))return fr[i+d]}return null}
 
+/* entry clip: a real camera move toward the house */
+const CLIP={n:49,sec:3.06,fr:[]};
+const clipC=$('#clip'),clipX=clipC.getContext('2d');
+function prepClip(){if(!CLIP.fr.length)for(let i=0;i<CLIP.n;i++)CLIP.fr.push(load(`f/A/${pad(i)}.webp`))}
+const clipReady=()=>CLIP.fr.length===CLIP.n&&CLIP.fr.filter(ok).length>=CLIP.n-2;
+
 /* ---------- stage ---------- */
 const pic=$('#pic'),facade=$('#facade'),cv=$('#cv'),ctx=cv.getContext('2d'),bg=$('#bg'),bgx=bg.getContext('2d');
 let W=0,H=0,pw=0,ph=0,port=false;
@@ -227,7 +235,7 @@ function drawIso(k,room){const f=floorOf(k),h=0.85;
 
 /* ---------- tour ---------- */
 const spacer=$('#spacer'),dots=$('#dots'),endEl=$('#end'),bar=$('#bar'),playBtn=$('#play');
-let state='pick',cur=null,dive=0,diveAnim=0,lastRoom='',tl=[],T=0,VH=0,auto=false,ay=0,lastNow=0,queued=false;
+let state='pick',cur=null,clipT=0,useClip=false,dive=0,diveAnim=0,lastRoom='',tl=[],T=0,VH=0,auto=false,ay=0,lastNow=0,queued=false;
 function layout(){VH=innerHeight;spacer.style.height=Math.round((T+0.45)*VH+innerHeight)+'px'}
 function setAuto(v){auto=v;ay=scrollY;playBtn.textContent=v?'توقف':'شغّل'}
 function enter(k){if(state!=='pick')return;cur=k;state='dive';card.classList.remove('on');hot(k,false);prep(k);
@@ -235,13 +243,14 @@ function enter(k){if(state!=='pick')return;cur=k;state='dive';card.classList.rem
   dots.innerHTML=tl.map(()=>'<i></i>').join('');$('#pTitle').textContent=F.name;
   $('#pStats').innerHTML=(k==='RF'?[['مكشوف','السطح'],[floorOf('RF').rooms.find(r=>r.n==='غرفة السطح').m2,'م² غرفة السطح'],['+6.90','المنسوب']]:[[area(k).toFixed(0),'م² صافي'],[beds(k),beds(k)===1?'غرفة نوم':'غرف نوم'],[k==='GF'?'+0.30':'+3.60','المنسوب']]).map(([b,s])=>`<div><b dir="ltr">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   layout();scrollTo(0,0);document.body.classList.add('touring');lastRoom='';
-  const t0=performance.now(),dur=RM?10:2300;cancelAnimationFrame(diveAnim);
-  const step=now=>{dive=clamp((now-t0)/dur);render();if(dive<1)diveAnim=requestAnimationFrame(step);else{state='tour';setAuto(!RM);render()}};
+  useClip=clipReady();if(useClip){document.body.classList.remove('is-night');$$('[data-dn]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.dn==='day'))}
+  const t0=performance.now(),A=useClip?CLIP.sec*1000:0,dur=2300;cancelAnimationFrame(diveAnim);
+  const step=now=>{const el=now-t0;clipT=A?clamp(el/A):0;dive=clamp((el-A)/dur);render();if(dive<1)diveAnim=requestAnimationFrame(step);else{state='tour';document.body.classList.add('walk');setAuto(!RM);render()}};
   diveAnim=requestAnimationFrame(step)}
-function leave(){cancelAnimationFrame(diveAnim);state='pick';cur=null;dive=0;auto=false;document.body.classList.remove('touring','show-hint');endEl.classList.remove('on');spacer.style.height='100vh';scrollTo(0,0);cv.style.opacity=0;render()}
+function leave(){cancelAnimationFrame(diveAnim);state='pick';cur=null;dive=0;clipT=0;useClip=false;auto=false;document.body.classList.remove('touring','walk','show-hint');endEl.classList.remove('on');spacer.style.height='100vh';scrollTo(0,0);cv.style.opacity=0;render()}
 $('#back').onclick=leave;$('#again').onclick=leave;
 playBtn.onclick=()=>{if(state!=='tour')return;if(!auto&&scrollY>=(T+0.1)*VH)scrollTo(0,0);setAuto(!auto)};
-$('#skip').onclick=()=>{if(state==='dive'){cancelAnimationFrame(diveAnim);dive=1;state='tour';setAuto(!RM);render();return}
+$('#skip').onclick=()=>{if(state==='dive'){cancelAnimationFrame(diveAnim);dive=1;clipT=1;state='tour';document.body.classList.add('walk');setAuto(!RM);render();return}
   const p=scrollY/VH,i=tl.findIndex(o=>p<o.a+o.w-1e-3),nx=i<0||i===tl.length-1?(T+0.3):tl[i+1].a+0.02;scrollTo(0,nx*VH);ay=nx*VH};
 const userTook=()=>{if(auto)setAuto(false)};
 addEventListener('wheel',userTook,{passive:true});addEventListener('touchstart',e=>{if(!e.target.closest('button,a'))userTook()},{passive:true});
@@ -249,9 +258,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='pick')leave();else 
 
 function render(){queued=false;
   const F=cur?TOUR[cur]:null;let fs=1,fo=1,fb=0,ox=0,oy=0;
-  if(F){const d=ease(dive);fs=lerp(1,5.5,d*d);ox=-(F.tx-.5)*pw*(fs-1)/fs;oy=-(F.ty-.5)*ph*(fs-1)/fs;fo=1-clamp((dive-.6)/.4);fb=clamp((dive-.5)/.5)*8}
+  if(F){const d=ease(dive),k=useClip?1.25:1,tx=.5+(F.tx-.5)*k,ty=.62+(F.ty-.62)*k;fs=lerp(1,5.5,d*d);ox=-(tx-.5)*pw*(fs-1)/fs;oy=-(ty-.5)*ph*(fs-1)/fs;fo=1-clamp((dive-.6)/.4);fb=clamp((dive-.5)/.5)*8}
   pic.style.top=(port?(H-ph/2):H/2)+'px';pic.style.transform=`translate(-50%,-50%) scale(${fs}) translate(${ox}px,${oy}px)`;
   facade.style.opacity=fo;facade.style.filter=fb?`blur(${fb}px)`:'';facade.style.pointerEvents=F?'none':'auto';
+  if(F&&useClip){const ci=CLIP.fr[Math.round(clipT*(CLIP.n-1))];if(ok(ci))clipX.drawImage(ci,0,0,clipC.width,clipC.height);clipC.style.opacity=clamp(clipT/0.1)}else clipC.style.opacity=0;
   if(!F)return;
   const p=state==='tour'?scrollY/VH:0;let i=tl.findIndex(o=>p<o.a+o.w);if(i<0)i=tl.length-1;
   const o=tl[i],t=clamp((p-o.a)/o.w),sh=o.sh;
@@ -274,7 +284,7 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',frame);
 function loop(now){if(state==='tour'&&auto){const dt=Math.min(.25,(now-lastNow)/1000);ay=Math.min(ay+dt*RATE*VH,(T+0.3)*VH);scrollTo(0,ay);ask()}else if(state==='tour'&&cur){/* keep painting while frames stream in */ask()}
   lastNow=now;requestAnimationFrame(loop)}
 frame();requestAnimationFrame(loop);
-addEventListener('load',()=>setTimeout(()=>['GF','FF','RF'].forEach(k=>prep(k,true)),600));
+addEventListener('load',()=>setTimeout(()=>{prepClip();['GF','FF','RF'].forEach(k=>prep(k,true))},400));
 }
 </script>
 </body>
